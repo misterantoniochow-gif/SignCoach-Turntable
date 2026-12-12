@@ -1,0 +1,88 @@
+/* Depth edition. The original art is a photograph-like image. A spatial field
+   provides depth behind it, rather than disguising a flat image as a 3D mesh. */
+.depthField {position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none;user-select:none;}
+body[data-view="home"] .depthField {display:block;}
+body[data-view="home"] .pageMain,body[data-view="home"] .footer {position:relative;z-index:1;}
+.depthField[data-renderer="static"],.depthField:not([data-renderer]) {
+ background-image:radial-gradient(circle,rgba(102,102,107,.19) 1px,transparent 1.1px);
+ background-size:25px 25px;
+ mask-image:radial-gradient(ellipse at 50% 45%,transparent 13%,#000 88%);
+ -webkit-mask-image:radial-gradient(ellipse at 50% 45%,transparent 13%,#000 88%);
+}
+.cinematicVisual.heroVisual {width:min(45vw,57svh,530px);}
+.cinematicVisual .handFigure {perspective:1300px;}
+.cinematicVisual .handArt {
+  transform:translate3d(var(--photo-x,0px),var(--photo-y,0px),0)
+    rotate(var(--photo-roll,0deg)) rotateY(var(--photo-yaw,0deg)) rotateX(var(--photo-pitch,0deg));
+  transform-style:preserve-3d;
+  transition:transform .32s cubic-bezier(.18,.75,.25,1);
+}
+.cinematicVisual .handArt img {
+  /* Preserve the source PNG's reflections and silhouette; do not recolor it. */
+  filter:drop-shadow(0 24px 22px rgba(59,49,81,.16)) drop-shadow(0 8px 7px rgba(40,35,61,.06));
+  animation:photoArrive 1s cubic-bezier(.18,.8,.25,1) both;
+}
+@keyframes photoArrive {from{opacity:0;transform:translateY(12px) scale(.94);}to{opacity:1;transform:translateY(0) scale(1);}}
+/* One idea per screen. Each of these distinct chapters is at least a full
+   viewport tall, but can expand for content on short or narrow displays. */
+.homeView .minimalistHow.howSection {
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  min-height:100vh;min-height:100svh;
+  padding-block:clamp(88px,13vh,150px);
+}
+.homeView .minimalistSteps.howGrid {margin:0 auto;width:100%;}
+.homeView .demoSection {
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:100vh;min-height:100svh;padding-block:clamp(84px,12vh,125px);
+}
+.homeView .demoWindow {
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);
+  border-color:rgba(255,255,255,.98);
+  box-shadow:0 35px 80px -44px rgba(22,22,29,.28),0 12px 26px -20px rgba(22,22,29,.16),inset 0 1px 1px #fff,inset 0 -1px 0 rgba(35,35,45,.035);
+}
+.homeView .demoGuide {box-shadow:inset 0 1px 3px rgba(27,27,36,.035);}
+.homeView .demoCanvasWrap {box-shadow:inset 0 1px 0 rgba(255,255,255,.8);}
+@media(max-width:920px) { .cinematicVisual.heroVisual {width:min(61vw,57svh,480px);} }
+@media(max-width:650px) {
+  .cinematicVisual.heroVisual {width:min(81vw,53svh,380px);}
+  .homeView .minimalistHow.howSection {padding-block:85px 70px;}
+  .homeView .demoSection {padding-block:76px 60px;}
+}
+body[data-intro-static="true"] .cinematicVisual.heroVisual {width:min(70vw,270px);}
+body[data-intro-static="true"] .cinematicVisual .handArt {transform:none;transition:none;}
+@media(max-height:510px){
+  .homeView .minimalistHow.howSection,.homeView .demoSection {min-height:0;padding-block:76px 67px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .cinematicVisual .handArt {transition:none;transform:none;will-change:auto;}
+  .cinematicVisual .handArt img {animation:none!important;}
+}
+
+/* The shared black workspace deliberately reserves chroma for feedback. */
+body:not([data-view="home"]) .mark rect {fill:#f1f1f1;}
+body:not([data-view="home"]) .mark path {stroke:#1b1b1b;opacity:1;}
+body:not([data-view="home"]) .mark circle {fill:#1b1b1b;}
+body:not([data-view="home"]) .brandDot {color:#ddd;}
+body:not([data-view="home"]) .handPick select {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='m1 1.3 4.5 4.4L10 1.3' fill='none' stroke='%23b9b9b9' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+body:not([data-view="home"]) .pausedOverlay {background:rgba(0,0,0,.88);}
+body:not([data-view="home"]) .pausedOverlay small {color:#c4c4c4;}
+body:not([data-view="home"]) .camera[data-state="searching"] .cameraEmpty {background:rgba(16,16,16,.93);border-color:rgba(255,255,255,.15);}
+body:not([data-view="home"]) .camera[data-state="live"],body:not([data-view="home"]) .camera[data-state="searching"] {background:#000;}
+body:not([data-view="home"]) .lockedBanner {background:#18382a;color:#d5f2e0;border-color:#37664e;}
+body:not([data-view="home"]) .lockedBanner::before {background-color:#398762;}
+body:not([data-view="home"]) .check.ok .cState {background-color:#398762;border-color:#398762;}
+/* Keep semantic success, correction and error emphasis, without colored
+   decorative card backgrounds or unrelated blue active states. */
+body[data-view="practice"] .coach.good,body[data-view="practice"] .coach.fix,body[data-view="practice"] .coach.warn {background:transparent;}
+body[data-view="practice"] .cameraStatus[data-state="error"] {color:var(--danger);}
+body[data-view="practice"] .statusDot {box-shadow:none;}
+body[data-view="practice"] .cameraCard .cameraFrame i {border-color:rgba(235,235,235,.50);}
+body[data-view="practice"] .cameraCard .camera[data-state="off"] .cameraFrame {opacity:.36;}
+@media(hover:hover) and (pointer:fine){
+  body:not([data-view="home"]) .heroPrimary:hover {box-shadow:inset 0 1px 0 #fff,0 8px 20px -10px rgba(255,255,255,.15);}
+  body:not([data-view="home"]) .primary.on:hover:not(:disabled) {background:#2a2a2a;border-color:#494949;}
+  body[data-view="practice"] #turnBtn:hover {background:rgba(255,255,255,.07);}
+}

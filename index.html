@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f3fb">
+  <meta name="description" content="Practice American Sign Language with your webcam. SignCoach checks your handshape and helps you improve, one sign at a time.">
+  <title>SignCoach — Learn with your hands.</title>
+  <link rel="preload" href="InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="cinematic.css">
+  <link rel="stylesheet" href="photography.css">
+  <link rel="stylesheet" href="minimal.css">
+  <link rel="stylesheet" href="focus.css">
+  <link rel="stylesheet" href="depth.css">
+  <link rel="stylesheet" href="turntable.css">
+</head>
+<body data-theme="iris" data-view="home" data-intro="opening">
+  <svg class="iconLibrary" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-camera-off" viewBox="0 0 24 24"><path d="M3 3l18 18M15 10l5-3v10l-2-1.2M10 6h3a2 2 0 0 1 2 2v2M15 15v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 1-1.7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-coach" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H10l-5 3 .8-5A7.5 7.5 0 1 1 20 11.5Z"/><path d="m8.5 11 2.4 2.4 4.6-4.6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 12h8"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 5.7M4 11V5m0 6h6m2-3v4l3 2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m12-6h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M3 9h4a2 2 0 0 0 2-2V3m6 0v4a2 2 0 0 0 2 2h4M3 15h4a2 2 0 0 1 2 2v4m6 0v-4a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <a class="skipLink" href="#practice" data-route="practice">Skip to practice</a>
+  <header class="topbar">
+    <div class="topbarInner glassNav">
+      <a class="wordmark" href="#home" data-route="home" aria-label="SignCoach home" aria-current="page">
+        <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+          <defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c5ff"/><stop offset=".52" stop-color="#9b91e9"/><stop offset="1" stop-color="#e7b1d7"/></linearGradient></defs>
+          <rect width="36" height="36" rx="12" fill="url(#brandGradient)"/>
+          <path d="M11 26V15M16 26V9M21 26V12M26 26v-9" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".8"/>
+          <g fill="white"><circle cx="11" cy="15" r="2"/><circle cx="16" cy="9" r="2"/><circle cx="21" cy="12" r="2"/><circle cx="26" cy="17" r="2"/></g>
+        </svg>
+        <span>SignCoach<span class="brandDot">.</span></span>
+      </a>
+      <nav class="siteNav" aria-label="Site navigation">
+        <a href="#practice" data-route="practice">Practice</a>
+        <a href="#progress" data-route="progress">Progress</a>
+      </nav>
+    </div>
+  </header>
+
+  <canvas id="depthField" class="depthField" aria-hidden="true"></canvas>
+
+  <main class="pageMain" id="mainContent">
+    <div class="routeView homeView" id="homeView" data-page="home">
+    <div class="introScroll" id="introScroll">
+      <section class="welcome cinematicScene" id="introScene" aria-labelledby="welcomeTitle">
+        <div class="sceneHalo" aria-hidden="true"></div>
+        <div id="heroVisual" class="heroVisual cinematicVisual">
+          <figure class="handFigure"><div class="handArt" data-renderer="photo" data-turntable="still" role="img" aria-label="Iridescent glass hand forming a stylized I love you sign"><img id="originalHand" src="glass-hand.png" width="1278" height="1230" alt="" fetchpriority="high" draggable="false"><canvas id="handTurntable" aria-hidden="true"></canvas></div></figure>
+        </div>
+        <div class="brandReveal" id="brandReveal" aria-hidden="true">SignCoach<span>.</span></div>
+        <div class="heroCopy cinematicCopy" id="introCopy">
+          <h1 id="welcomeTitle" tabindex="-1">Learn with your <span class="gradientInk">hands.</span></h1>
+          <div class="heroActions"><a class="heroPrimary" href="#practice" data-route="practice">Start signing <span class="heroArrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a></div>
+        </div>
+        <a class="scrollCue cinematicCue" id="introCue" href="#landingReveal" aria-label="Scroll to reveal SignCoach"><span id="introCueLabel">scroll to explore</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      </section>
+      <div class="sceneSnap sceneSnapOpening" aria-hidden="true"></div>
+      <div class="sceneSnap sceneSnapTurn" aria-hidden="true"></div>
+      <div class="sceneSnap sceneSnapBrand" aria-hidden="true"></div>
+      <div id="landingReveal" class="sceneSnap sceneSnapWelcome" aria-hidden="true"></div>
+    </div>
+
+    <div class="chapterScroll chapterHow" id="chapterHow">
+    <section class="howSection revealBlock minimalistHow" id="howItWorks" aria-labelledby="howTitle">
+      <h2 id="howTitle">See it. Sign it. Get it.</h2>
+      <p class="landingInfo">SignCoach helps you practice American Sign Language at your own pace.</p>
+      <div class="howGrid minimalistSteps"><article class="howItem"><span>01</span><h3>Learn.</h3><p>26 letters, words and common phrases.</p></article><article class="howItem"><span>02</span><h3>Practice.</h3><p>Visual guides and real-time handshape feedback.</p></article><article class="howItem"><span>03</span><h3>Improve.</h3><p>Track your progress. Video stays on your device.</p></article></div>
+    </section>
+    </div>
+
+    <div class="chapterScroll chapterDemo" id="chapterDemo">
+    <section class="demoSection revealBlock" id="interactiveDemo" aria-labelledby="demoHeading">
+      <div class="demoHeading">
+        <div><h2 id="demoHeading">Try a sign<span class="titleDot">.</span></h2></div>
+      </div>
+      <div class="demoWindow glassSurface">
+        <div class="demoGuide">
+          <div class="demoCanvasWrap"><span class="demoWatermark" id="demoGlyph" aria-hidden="true">B</span><div class="demoGridArt" aria-hidden="true"></div><canvas id="landingGuideCanvas" role="img" aria-label="Handshape reference for letter B"></canvas><span class="demoFrameCorner topLeft" aria-hidden="true"></span><span class="demoFrameCorner topRight" aria-hidden="true"></span><span class="demoFrameCorner bottomLeft" aria-hidden="true"></span><span class="demoFrameCorner bottomRight" aria-hidden="true"></span></div>
+          <div class="demoGuideFooter"><span><span class="smallDot"></span> <span id="landingViewLabel">Front view</span></span><button class="secondary sm" id="landingTurnBtn" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg><span id="landingTurnLabel">Side view</span></button></div>
+        </div>
+        <div class="demoLesson">
+          <div class="demoLetters" role="group" aria-label="Explore a letter without the camera" data-letter="B">
+            <button class="demoLetter" type="button" data-demo-letter="A" aria-pressed="false">A</button>
+            <button class="demoLetter" type="button" data-demo-letter="B" aria-pressed="true">B</button>
+            <button class="demoLetter" type="button" data-demo-letter="C" aria-pressed="false">C</button>
+            <button class="demoLetter" type="button" data-demo-letter="L" aria-pressed="false">L</button>
+          </div>
+          <div class="demoLessonText" aria-live="polite"><h3 id="demoTitle">Letter B</h3></div>
+          <ol class="steps demoSteps" id="demoSteps"><li>Hold your four fingers straight up, pressed together.</li><li>Fold your thumb across your palm.</li><li>Face your palm toward the camera.</li></ol>
+          <button id="tryDemoBtn" class="primary demoTry" type="button"><span id="tryDemoLabel">Practice letter B</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+    </div>
+    <img id="turntableSheetA" alt="" data-src="turntable-a.png" hidden>
+    <img id="turntableSheetB" alt="" data-src="turntable-b.png" hidden>
+    <img id="turnColor0" alt="" decoding="async" data-src="frames-00-color.jpg" hidden>
+    <img id="turnMask0" alt="" decoding="async" data-src="frames-00-mask.png" hidden>
+    <img id="turnColor1" alt="" decoding="async" data-src="frames-01-color.jpg" hidden>
+    <img id="turnMask1" alt="" decoding="async" data-src="frames-01-mask.png" hidden>
+    <img id="turnColor2" alt="" decoding="async" data-src="frames-02-color.jpg" hidden>
+    <img id="turnMask2" alt="" decoding="async" data-src="frames-02-mask.png" hidden>
+    <img id="turnColor3" alt="" decoding="async" data-src="frames-03-color.jpg" hidden>
+    <img id="turnMask3" alt="" decoding="async" data-src="frames-03-mask.png" hidden>
+    <img id="turnColor4" alt="" decoding="async" data-src="frames-04-color.jpg" hidden>
+    <img id="turnMask4" alt="" decoding="async" data-src="frames-04-mask.png" hidden>
+    <img id="turnColor5" alt="" decoding="async" data-src="frames-05-color.jpg" hidden>
+    <img id="turnMask5" alt="" decoding="async" data-src="frames-05-mask.png" hidden>
+    <img id="turnColor6" alt="" decoding="async" data-src="frames-06-color.jpg" hidden>
+    <img id="turnMask6" alt="" decoding="async" data-src="frames-06-mask.png" hidden>
+    <img id="turnColor7" alt="" decoding="async" data-src="frames-07-color.jpg" hidden>
+    <img id="turnMask7" alt="" decoding="async" data-src="frames-07-mask.png" hidden>
+    <img id="turnColor8" alt="" decoding="async" data-src="frames-08-color.jpg" hidden>
+    <img id="turnMask8" alt="" decoding="async" data-src="frames-08-mask.png" hidden>
+    <img id="turnColor9" alt="" decoding="async" data-src="frames-09-color.jpg" hidden>
+    <img id="turnMask9" alt="" decoding="async" data-src="frames-09-mask.png" hidden>
+    <img id="turnColor10" alt="" decoding="async" data-src="frames-10-color.jpg" hidden>
+    <img id="turnMask10" alt="" decoding="async" data-src="frames-10-mask.png" hidden>
+    <img id="turnColor11" alt="" decoding="async" data-src="frames-11-color.jpg" hidden>
+    <img id="turnMask11" alt="" decoding="async" data-src="frames-11-mask.png" hidden>
+    <img id="turnColor12" alt="" decoding="async" data-src="frames-12-color.jpg" hidden>
+    <img id="turnMask12" alt="" decoding="async" data-src="frames-12-mask.png" hidden>
+    </div>
+
+    <div class="routeView practiceView" id="practiceView" data-page="practice" hidden>
+    <section class="layout" id="studio" aria-labelledby="studioTitle" tabindex="-1">
+      <div class="intro">
+        <h1 id="studioTitle" class="visuallyHidden" tabindex="-1">Practice studio</h1>
+        <div class="studioTools">
+          <nav class="segmented" data-mode="letters" role="tablist" aria-label="Practice mode">
+        <button id="tab-letters" role="tab" class="tab active" data-mode="letters" aria-controls="panel-letters" aria-selected="true" tabindex="0" type="button">Letters</button>
+        <button id="tab-words" role="tab" class="tab" data-mode="words" aria-controls="panel-words" aria-selected="false" tabindex="-1" type="button">Words</button>
+        <button id="tab-phrases" role="tab" class="tab" data-mode="phrases" aria-controls="panel-phrases" aria-selected="false" tabindex="-1" type="button">Phrases</button>
+      </nav>
+          <div class="topRight">
+        <label class="handPick"><select id="handSelect" aria-label="Signing hand"><option value="right">Right hand</option><option value="left">Left hand</option></select></label>
+        <button id="fullscreenBtn" class="secondary fullscreenBtn" type="button" aria-label="Full screen" title="Full screen" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use id="fullscreenIcon" href="#i-expand"/></svg><span id="fullscreenLabel" class="visuallyHidden">Full screen</span></button>
+        <div id="engine" class="status loading" hidden>Loading tracker</div>
+      </div>
+        </div>
+      </div>
+
+    <aside class="lesson" aria-label="Sign reference and practice choices">
+      <section class="target" aria-label="Current target">
+        <div class="targetRow" id="targetRow" aria-live="polite">
+          <div id="targetGlyph" class="glyph" aria-hidden="true">B</div>
+          <div class="targetText">
+            <h2 id="targetName">Letter B</h2>
+            <p id="targetSub" class="sub" hidden></p>
+            <span id="trickyBadge" class="badge" hidden title="The camera can't always see a tucked thumb">Hard for the camera to see</span>
+          </div>
+          <span id="targetIndex" class="detailLabel num">02 / 26</span>
+        </div>
+      </section>
+
+      <div id="modeBar" class="modeBar" hidden></div>
+      <p id="faceStatus" class="note" role="status" hidden></p>
+
+      <section class="guide" aria-labelledby="guideTitle">
+        <div class="guideArt">
+          <div class="guideMeta"><span id="guideTitle">Reference</span></div>
+          <canvas id="guideCanvas" role="img" aria-label="Drawing of the handshape"></canvas>
+          <div class="guideFoot"><span id="guideViewLabel">Front view</span><button id="turnBtn" class="ghost sm" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg><span id="turnBtnLabel">Side view</span></button></div>
+        </div>
+        <div class="stepsBlock studioDisclosure">
+          <button id="instructionsToggle" class="studioDisclosureToggle" type="button" aria-expanded="false" aria-controls="instructionsPanel"><span>How to sign</span><svg class="icon chevronIcon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <div id="instructionsPanel" class="disclosure" data-open="false" aria-hidden="true" inert><div class="disclosureInner"><ol id="steps" class="steps"></ol></div></div>
+        </div>
+      </section>
+
+      <div class="practiceOptions studioDisclosure">
+        <button id="practiceOptionsToggle" class="studioDisclosureToggle optionsToggle" type="button" aria-expanded="false" aria-controls="practiceOptionsPanel"><span id="practiceOptionsLabel">Choose a letter</span><svg class="icon chevronIcon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <div id="practiceOptionsPanel" class="disclosure" data-open="false" aria-hidden="true" inert><div class="disclosureInner">
+      <section id="panel-letters" class="modePanel" role="tabpanel" aria-labelledby="tab-letters">
+        <div id="letterButtons" class="letters" aria-label="Choose a letter to practice"></div>
+        <button id="practiceBtn" class="secondary wide actionRow" type="button"><span>Start a 5-letter session</span><svg class="icon arrowIcon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </section>
+
+      <section id="panel-words" class="modePanel" role="tabpanel" aria-labelledby="tab-words" hidden>
+        <h3 class="panelTitle">Difficulty</h3>
+        <div class="levels" role="radiogroup" aria-label="Word level">
+          <button class="level active" data-level="easy" type="button">Easy</button>
+          <button class="level" data-level="doubles" type="button">Doubles</button>
+          <button class="level" data-level="challenge" type="button">J, Z &amp; Q</button>
+        </div>
+        <button id="wordBtn" class="secondary wide actionRow" type="button"><span>New word</span><svg class="icon arrowIcon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <form id="nameForm" class="inlineForm">
+          <input id="nameInput" maxlength="14" placeholder="Your name" autocomplete="off" aria-label="Your name">
+          <button class="secondary" type="submit">Spell my name</button>
+        </form>
+      </section>
+
+      <section id="panel-phrases" class="modePanel" role="tabpanel" aria-labelledby="tab-phrases" hidden>
+        <div id="phraseList" class="phraseList"></div>
+        <form id="phraseNameForm" class="inlineForm" hidden>
+          <input id="phraseNameInput" maxlength="14" placeholder="Name to fingerspell" autocomplete="off" aria-label="Name to fingerspell">
+          <button class="secondary" type="submit">Start</button>
+        </form>
+      </section>
+        </div></div>
+      </div>
+      <section class="checkPanel" aria-label="Handshape details">
+        <button id="checksToggle" class="checksToggle" type="button" aria-expanded="false" aria-controls="checkDetails">
+          <span class="checkToggleText"><span class="panelTitle">Checklist</span><span id="checkSummary" class="detailLabel" hidden></span></span>
+          <span class="toggleEnd"><svg class="icon chevronIcon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+        </button>
+        <div id="checkDetails" class="disclosure" data-open="false" aria-hidden="true" inert><div class="disclosureInner"><div id="checks" class="checks" aria-label="Handshape checklist"></div><div class="tuningRow"><button id="debugBtn" class="linkBtn" type="button">Tuning view</button></div><div id="debug" class="debug" hidden></div></div></div>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="Live camera practice">
+      <div class="cameraCard" data-state="loading">
+        <div class="camera" data-state="loading">
+          <span id="cameraStatus" class="cameraStatus studioCameraStatus" data-state="loading" hidden><span class="statusDot" aria-hidden="true"></span><span id="cameraStatusText">Preparing tracker</span></span>
+          <video id="video" autoplay playsinline muted aria-label="Live mirrored camera preview"></video>
+          <canvas id="canvas" aria-hidden="true"></canvas>
+          <canvas id="labels" aria-hidden="true"></canvas>
+          <div class="cameraFrame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div id="cameraMessage" class="cameraMessage" role="status" aria-live="polite">
+            <div class="cameraEmpty">
+              <div class="cameraSymbol" aria-hidden="true"><svg class="icon"><use href="#i-camera"/></svg></div>
+              <p id="cameraMessageTitle">Preparing your camera</p>
+              <p id="cameraMessageDetail" hidden></p>
+            </div>
+          </div>
+          <div id="pausedOverlay" class="pausedOverlay" hidden><span>Practice paused</span><small>Return to this tab to continue.</small></div>
+          <div id="lockedBanner" class="lockedBanner" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="controlBar">
+          <button id="cameraBtn" class="primary cameraBtn" type="button" disabled aria-pressed="false">
+            <span class="cameraBtnIcon" aria-hidden="true"><svg class="icon cameraOnIcon"><use href="#i-camera"/></svg><svg class="icon cameraOffIcon"><use href="#i-camera-off"/></svg></span>
+            <span id="cameraBtnLabel">Loading tracker</span>
+          </button>
+          <div class="meter" hidden>
+            <div class="meterTop"><span id="lockLabel">Hold the shape steady</span><span id="lockPct" class="meterPct num" aria-hidden="true">0%</span></div>
+            <div id="lockTrack" class="lockTrack" role="progressbar" aria-label="Sign recognition progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="lockBar"></div></div>
+          </div>
+          <div class="matchBlock" hidden><span class="matchLabel">Live match</span><span id="score" class="num">—</span></div>
+        </div>
+      </div>
+
+      <div id="coach" class="coach idle" aria-live="polite" hidden>
+        <div class="coachIcon" aria-hidden="true"><svg class="icon"><use href="#i-coach"/></svg></div>
+        <div class="coachBody"><div class="coachTop"><span id="coachTag" class="coachTag">Ready to practice</span></div>
+          <p id="coachHeadline" class="coachHeadline">Turn on your camera, then hold one hand inside the frame.</p>
+          <ol id="coachItems" class="coachItems"></ol>
+        </div>
+      </div>
+
+    </section>
+
+    </section>
+    </div>
+    <div class="routeView progressView" id="progressView" data-page="progress" hidden>
+      <section class="progressPage" aria-labelledby="journeyTitle">
+        <div class="journeyHeader"><h1 id="journeyTitle" tabindex="-1">Your progress<span class="gradientInk">.</span></h1><a href="#practice" data-route="practice" class="heroPrimary">Keep practicing <span class="heroArrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a></div>
+        <div class="journeySummary glassSurface"><div id="progressRing" class="progressRing" role="progressbar" aria-label="Letters practiced" aria-valuemin="0" aria-valuemax="26" aria-valuenow="0"><div class="progressRingInner"><strong id="startedLetters">0</strong><small>of 26</small></div></div><div><h2>Letters practiced</h2></div></div>
+    <section class="progress" aria-labelledby="progressTitle">
+      <div class="progressHead">
+        <div><h2 id="progressTitle">Practice stats</h2></div>
+        <button id="resetBtn" class="ghost sm" type="button">Reset progress</button>
+      </div>
+      <div id="undoNotice" class="undoNotice" hidden><span role="status">Practice progress reset.</span><button id="undoBtn" class="linkBtn" type="button">Undo</button><button id="dismissUndoBtn" class="iconButton" type="button" aria-label="Dismiss undo notice"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <dl class="stats">
+        <div><dt>Signs completed</dt><dd id="attempts">0</dd></div>
+        <div><dt>Average match</dt><dd id="accuracy">—</dd></div>
+        <div><dt title="Average time across the last 20 signs">Avg. time (last 20)</dt><dd id="speed">—</dd></div>
+        <div><dt title="Based on each letter’s most recent five completions">Strongest letter</dt><dd id="strongest">—</dd></div>
+      </dl>
+      <div class="progressGrid">
+        <div class="masteryBlock">
+          <div class="progressSubhead"><div><h3 class="subhead">Letter mastery</h3><p class="muted small">Select a letter to practice.</p></div></div>
+          <div id="mastery" class="mastery"></div>
+          <ul class="legend" aria-label="Mastery levels"><li><i class="lv new"></i>Not started</li><li><i class="lv learning"></i>Learning</li><li><i class="lv practice"></i>Keep practicing</li><li><i class="lv strong"></i>Strong</li></ul>
+        </div>
+        <div class="historyBlock">
+          <div class="progressSubhead"><div><h3 class="subhead">Recent signs</h3></div><svg class="icon historyIcon" aria-hidden="true"><use href="#i-history"/></svg></div>
+          <div id="history" class="history"></div>
+        </div>
+      </div>
+    </section>
+      </section>
+    </div>
+  </main>
+
+  <div id="completeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="completeTitle" aria-hidden="true" inert>
+    <div class="modalBox">
+      <div class="successMark" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></div>
+      <h2 id="completeTitle">Session complete</h2>
+      <p id="summaryLine" class="muted"></p>
+      <dl class="resultStats"><div><dt>Average match</dt><dd id="sessionAvg">—</dd></div><div><dt>Time per sign</dt><dd id="sessionSpeed">—</dd></div><div><dt>Best</dt><dd id="sessionBest">—</dd></div><div><dt>Practice next</dt><dd id="sessionNeeds">—</dd></div></dl>
+      <div id="sessionResults" class="sessionResults"></div>
+      <div class="modalActions"><button id="againBtn" class="primary" type="button">Practice again</button><button id="doneBtn" class="secondary" type="button">Done</button></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footerPrivacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><p>Video stays on your device. Check simplified signs with a qualified Deaf/ASL instructor.</p></div>
+  </footer>
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("engine").textContent = "Local server required";
+      document.getElementById("engine").className = "status bad";
+      document.querySelector(".camera").dataset.state = "error";
+      document.getElementById("cameraStatus").dataset.state = "error";
+      document.getElementById("cameraStatusText").textContent = "Local server required";
+      document.getElementById("cameraMessageTitle").textContent = "Open SignCoach through a local server";
+      document.getElementById("cameraMessageDetail").textContent = "See README.md for how to run this separate preview.";
+      document.getElementById("cameraMessageDetail").hidden = false;
+      document.getElementById("cameraBtnLabel").textContent = "Server required";
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

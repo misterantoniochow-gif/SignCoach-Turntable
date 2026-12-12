@@ -1,0 +1,127 @@
+/* Animated welcome and separate routed learning views. Keeping the motion
+   event-driven and finite leaves the practice screen calm and responsive. */
+html { scroll-padding-top: 88px; }
+.routeView[hidden] { display:none!important; }
+.routeView { min-width:0; }
+.pageMain { overflow:clip; }
+.siteNav a[aria-current="page"] { color:var(--ink);background:linear-gradient(140deg,#fff,rgba(255,255,255,.63));box-shadow:0 2px 8px rgba(56,65,113,.10),inset 0 1px 0 white; }
+.siteNav a { min-width:78px; }
+.topbarInner.glassNav { max-width:1280px; }
+.navCta { min-width:120px; justify-content:space-between; }
+body:not([data-view="practice"]) #debugBtn { display:none; }
+/* Hero entrance is staged by element, rather than fading a whole rectangle. */
+.heroCopy { animation:none; }
+.heroCopy>* { animation:heroReveal .75s var(--ease) both; }
+.heroCopy>.heroTag {animation-delay:.06s;}
+.heroCopy>h1 {animation-delay:.13s;}
+.heroCopy>.heroDescription {animation-delay:.24s;}
+.heroCopy>.heroActions {animation-delay:.34s;}
+.heroCopy>.privacyLine {animation-delay:.42s;}
+@keyframes heroReveal {from{opacity:0;transform:translateY(17px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.handArt img { animation:artIn .95s var(--spring) both, artDrift 5s 1s ease-in-out 2 both; }
+@keyframes artDrift {0%,100%{translate:0 0}50%{translate:0 -10px}}
+.distortionGlow {position:absolute;z-index:-1;inset:8% 1% 14%;border-radius:50%;background:radial-gradient(ellipse at 30% 36%,rgba(255,255,255,.75),transparent 44%),radial-gradient(ellipse at 69% 57%,var(--ambient-b),transparent 57%);filter:blur(24px);opacity:.65;pointer-events:none;animation:glowFlow 7s ease-in-out 2 both;}
+@keyframes glowFlow {0%,100%{transform:scale(.99) translate(0,0);opacity:.5}50%{transform:scale(1.045) translate(-8px,4px);opacity:.9}}
+.orbitOuter {animation:orbitArrive 1.2s .12s var(--ease) both;}
+@keyframes orbitArrive {from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+.star {animation:starTwinkle 2.6s .6s ease-in-out 3 both;}.starTwo {animation-delay:1.2s;}.starThree {animation-delay:1.5s;}
+@keyframes starTwinkle {0%,100%{opacity:.72;scale:1}50%{opacity:1;scale:1.2}}
+
+.scrollCue .icon {animation:cue 1.8s .8s ease-in-out 2 both;}
+@keyframes cue {0%,100%{translate:0 0}50%{translate:0 4px}}
+/* The landing's hands-on demo uses the real letter instructions — not fake
+   detection data or a fabricated success result. */
+.demoSection {max-width:1310px;margin:0 auto;padding:83px var(--gutter) 20px;scroll-margin-top:12px;}
+.demoHeading {display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;}
+.demoHeading h2,.landingEnd h2 {font-size:clamp(33px,4.6vw,56px);font-weight:620;line-height:1.08;letter-spacing:-.065em;margin:8px 0 8px;}
+.demoHeading p:last-child,.landingEnd p:last-child {color:var(--muted);font-size:15px;line-height:1.5;}
+.demoPill {display:inline-flex;align-items:center;flex:none;gap:8px;padding:8px 13px;font-size:12px;font-weight:570;color:var(--accent-ink);border:1px solid white;border-radius:999px;background:rgba(255,255,255,.63);box-shadow:var(--glass-shadow);}
+.demoWindow {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);padding:16px;gap:24px;border-radius:33px;}
+.demoGuide {min-width:0;display:grid;gap:9px;background:linear-gradient(140deg,rgba(255,255,255,.64),var(--sage-light));border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:15px;box-shadow:inset 0 1px 1px #fff,0 5px 20px -16px rgba(51,66,125,.36);}
+.demoGuideHeader,.demoGuideFooter {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:1px 5px;}
+.demoGuideDot {display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);font-weight:500;}
+.demoGuideDot>span {width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(98,115,180,.09);}
+.demoCanvasWrap {isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;min-height:298px;border-radius:19px;background:radial-gradient(ellipse at 15% 17%,rgba(255,255,255,.9),transparent 46%),radial-gradient(ellipse at 80% 86%,var(--ambient-b),transparent 73%),linear-gradient(145deg,var(--ambient-a),rgba(255,255,255,.49));border:1px solid rgba(255,255,255,.95);}
+.demoGridArt {position:absolute;z-index:-2;inset:0;background-image:radial-gradient(rgba(83,103,164,.19) .7px,transparent .7px);background-size:19px 19px;opacity:.56;}
+.demoWatermark {position:absolute;z-index:-1;font-size:clamp(155px,24vw,310px);line-height:.9;font-weight:650;letter-spacing:-.09em;color:rgba(255,255,255,.57);transform:translate(-18%,2%);user-select:none;}
+#landingGuideCanvas {display:block;width:100%;height:300px;z-index:1;filter:drop-shadow(0 8px 10px rgba(53,62,113,.075));}
+.demoFrameCorner {position:absolute;z-index:0;width:22px;height:22px;border:1.5px solid rgba(104,122,179,.4);}
+.demoFrameCorner.topLeft {left:18px;top:18px;border-right:0;border-bottom:0;border-radius:4px 0 0 0;}.demoFrameCorner.topRight {right:18px;top:18px;border-left:0;border-bottom:0;border-radius:0 4px 0 0;}.demoFrameCorner.bottomLeft {left:18px;bottom:18px;border-right:0;border-top:0;border-radius:0 0 0 4px;}.demoFrameCorner.bottomRight {right:18px;bottom:18px;border-left:0;border-top:0;border-radius:0 0 4px 0;}
+.demoGuideFooter>span {display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
+#landingTurnBtn {border-radius:999px;padding-inline:13px;min-height:36px;}
+.demoLesson {min-width:0;padding:14px 20px 14px 1px;display:grid;align-content:center;gap:16px;}
+.demoLetters {position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;border-radius:15px;background:rgba(95,114,168,.075);border:1px solid rgba(255,255,255,.87);padding:4px;box-shadow:inset 0 1px 3px rgba(69,92,142,.07);}
+.demoLetters::before {content:"";position:absolute;z-index:-1;left:4px;top:4px;bottom:4px;width:calc((100% - 8px - 9px)/4);background:linear-gradient(145deg,#fff,var(--sage-light));border:1px solid white;border-radius:11px;box-shadow:0 2px 7px rgba(69,83,131,.12),inset 0 1px 0 #fff;transform:translateX(calc(100% + 3px));transition:transform .28s var(--spring);}
+.demoLetters[data-letter="A"]::before{transform:translateX(0);}.demoLetters[data-letter="C"]::before{transform:translateX(calc(200% + 6px));}.demoLetters[data-letter="L"]::before{transform:translateX(calc(300% + 9px));}
+.demoLetter {border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:19px;font-weight:600;min-height:45px;transition:color .18s ease,transform .2s var(--spring);}
+.demoLetter[aria-pressed="true"] {color:var(--accent-dark);}.demoLetter:active{transform:scale(.92);}
+.demoLessonText h3 {font-size:clamp(27px,3.1vw,37px);line-height:1.08;letter-spacing:-.056em;font-weight:620;margin:4px 0 5px;}.demoLessonText>p:last-child {color:var(--muted);font-size:13px;}
+.demoSteps {gap:11px;font-size:14px;}
+.demoTry {justify-content:space-between;min-height:48px;gap:15px;padding-inline:17px;}
+.demoTry .icon {transition:transform .22s var(--ease);}
+@media(hover:hover) and (pointer:fine){.demoTry:hover .icon {transform:translateX(3px)}.demoLetter:hover{color:var(--ink);}}
+.landingEnd {max-width:1310px;margin:0 auto;padding:47px var(--gutter) 30px;}
+.landingEndSurface {position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:37px 40px;border-radius:31px;}
+.endAura {position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 100% 15%,var(--ambient-a),transparent 47%),radial-gradient(ellipse at 10% 80%,var(--ambient-c),transparent 40%);opacity:.68;}
+.landingEnd h2 {font-size:clamp(27px,3.8vw,43px);margin:7px 0 6px;}.landingEndSurface .heroPrimary {flex:none;}
+/* The actual practice route is a focused product, not the landing page. */
+.practiceView {min-height:calc(100vh - 165px);}
+.practiceView .layout {padding-top:37px;max-width:1390px;gap:20px;padding-bottom:17px;grid-template-areas:"intro intro" "stage lesson";}
+.practiceView .intro {padding-bottom:6px;}
+.practiceView .intro h1 {font-size:clamp(34px,4.4vw,54px);margin-top:6px;}
+.practiceView .introDesc {font-size:14.5px;}
+.practiceView .lesson {align-self:start;}
+.practiceView .camera {max-height:min(57vh,570px);}
+.practiceView .mobileProgress {display:none;}
+/* A real progress page, using the user's actual history and mastery data. */
+.progressView {min-height:calc(100vh - 165px);}
+.progressPage {max-width:1240px;margin:0 auto;padding:40px var(--gutter) 22px;display:grid;gap:23px;}
+.journeyHeader {display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:5px 0 8px;}
+.journeyHeader h1 {font-size:clamp(38px,5.3vw,68px);line-height:1.04;letter-spacing:-.07em;font-weight:620;margin:9px 0 8px;max-width:17ch;}
+.journeyHeader>div>p:last-child {font-size:16px;color:var(--muted);}
+.journeyHeader .heroPrimary {flex:none;}
+.journeySummary {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:23px;align-items:center;padding:24px;border-radius:27px;}
+.progressRing {--completion:0%;width:106px;height:106px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent) var(--completion),rgba(106,119,174,.13) var(--completion));box-shadow:inset 0 1px 1px rgba(65,90,145,.10),0 3px 11px -8px rgba(54,65,115,.23);}
+.progressRingInner {width:88px;height:88px;border-radius:50%;display:grid;align-content:center;justify-items:center;background:linear-gradient(145deg,#fff,var(--sage-light));box-shadow:inset 0 1px 2px #fff;border:1px solid rgba(255,255,255,.85);}
+.progressRingInner strong {font-size:36px;letter-spacing:-.065em;font-weight:620;line-height:1;color:var(--accent-dark);font-variant-numeric:tabular-nums;}.progressRingInner small {font-size:12px;color:var(--muted);}
+.journeySummary h2 {font-weight:620;font-size:clamp(23px,3vw,34px);letter-spacing:-.05em;line-height:1.13;margin:5px 0;}.journeySummary p:last-child {font-size:13.5px;color:var(--muted);max-width:53ch;line-height:1.45;}
+.journeySummary>.secondary {min-width:153px;}
+.progressPage .progress {margin-top:0;grid-area:auto;}
+.progressPage .progressHead h2 {font-size:clamp(26px,3.4vw,38px);}
+.progressPage .historyBlock {min-width:0;}
+.progressPage .progressGrid {gap:22px;}
+/* Responsive routes and accessible mobile navigation. */
+@media(max-width:920px){
+ .demoSection {padding-top:58px;}
+ .demoWindow {grid-template-columns:minmax(0,1fr) minmax(250px,1fr);gap:15px;padding:12px;}
+ .demoLesson {padding:12px 10px 12px 0;gap:13px;}
+ .demoGuide {padding:11px;}
+ #landingGuideCanvas {height:250px;}.demoCanvasWrap {min-height:250px;}
+ .practiceView .layout {padding-top:27px;gap:15px;}
+ .journeySummary {grid-template-columns:auto minmax(0,1fr);gap:18px;}.journeySummary>.secondary {grid-column:2;justify-self:start;}
+ .progressPage {padding-top:29px;}
+}
+@media(max-width:650px){
+ html {scroll-padding-top:122px;}
+ .topbarInner.glassNav {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:7px 10px;min-height:0;padding:9px 10px 8px 12px;}
+ .topbarInner .wordmark {grid-column:1;grid-row:1;}.topbarInner .navCta {grid-column:2;grid-row:1;justify-self:end;min-width:0;}
+ .topbarInner .siteNav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-row:2;grid-column:1/-1;width:100%;}
+ .siteNav a {font-size:12px;min-height:30px;min-width:0;padding:4px 10px;}
+ .welcome {padding-top:14px;gap:15px;}
+ .heroVisual {min-height:clamp(272px,77vw,360px);}
+ .demoSection {padding-top:41px;padding-bottom:6px;}
+ .demoHeading {display:grid;gap:10px;margin-bottom:16px;}.demoHeading h2 {font-size:35px;}.demoHeading p:last-child {font-size:13px;}.demoPill {justify-self:start;font-size:11px;padding:5px 10px;}
+ .demoWindow {grid-template-columns:1fr;gap:10px;padding:10px;border-radius:25px;}
+ .demoGuide {padding:10px;border-radius:19px;gap:7px;}.demoGuideHeader,.demoGuideFooter {padding:1px 3px;}
+ .demoGuideHeader .microLabel {font-size:10px;}.demoGuideDot {font-size:10px;}
+ .demoCanvasWrap {min-height:215px;border-radius:15px;}#landingGuideCanvas {height:215px;}.demoWatermark {font-size:178px;}
+ .demoLesson {padding:10px;gap:13px;}.demoLessonText h3 {font-size:30px;}.demoLetter {min-height:42px;}.demoSteps {font-size:13px;gap:9px;}
+ .landingEnd {padding-top:31px;padding-bottom:18px;}.landingEndSurface {padding:22px;flex-direction:column;align-items:flex-start;gap:17px;border-radius:24px;}.landingEnd h2 {font-size:30px;}.landingEnd p:last-child {font-size:13px;}
+ .practiceView .layout {padding-top:25px;gap:12px;}.practiceView .intro h1 {font-size:39px;}.practiceView .camera {max-height:none;}
+ .progressPage {padding-top:25px;gap:17px;}.journeyHeader {flex-direction:column;align-items:flex-start;gap:14px;}.journeyHeader h1 {font-size:44px;}.journeyHeader>div>p:last-child {font-size:14px;}
+ .journeySummary {padding:17px;gap:13px;grid-template-columns:77px minmax(0,1fr);border-radius:23px;}.progressRing {width:76px;height:76px;}.progressRingInner {width:63px;height:63px;}.progressRingInner strong {font-size:26px;}.progressRingInner small {font-size:10px;}
+ .journeySummary .eyebrow {font-size:10px;}.journeySummary h2 {font-size:22px;}.journeySummary p:last-child {font-size:12px;}.journeySummary>.secondary {grid-column:1/-1;justify-self:stretch;}
+ .progressPage .progress {padding:20px 15px;}.progressPage .progressHead h2 {font-size:25px;}
+}
+@media(max-width:360px){.journeyHeader h1 {font-size:38px;}.demoHeading h2 {font-size:31px;}.heroVisual {min-height:272px;}.siteNav a {font-size:11px;}.demoWindow {padding:8px;}.demoGuideHeader .microLabel {font-size:9px;}}
+@media(prefers-reduced-motion:reduce){.heroCopy>*,.handArt img,.distortionGlow,.orbitOuter,.star,.scrollCue .icon{animation:none!important;}.handArt {transform:none!important;}}

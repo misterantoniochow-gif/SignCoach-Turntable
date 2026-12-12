@@ -1,0 +1,23 @@
+/* Three-act photographic reveal: hand, brand alone, then the welcome message. */
+.introScroll {height:310vh;height:310svh;min-height:1480px;}
+.cinematicScene.welcome {--brand-alpha:0;--brand-y:18px;}
+.brandReveal {position:absolute;z-index:2;top:65%;left:50%;transform:translate(-50%,var(--brand-y));width:min(93%,900px);text-align:center;font-weight:660;letter-spacing:-.087em;font-size:clamp(65px,9vw,114px);line-height:1;opacity:var(--brand-alpha);color:#1c1d24;pointer-events:none;user-select:none;}
+.brandReveal span {color:#7774bd;}
+.cinematicVisual .handArt {position:relative;aspect-ratio:1278/1230;}
+body[data-intro-static="true"] .brandReveal {display:none;}
+/* More product context, with typography rather than more cards. */
+.minimalistHow .landingInfo {max-width:690px;margin:-8px auto 29px;color:var(--muted);font-size:clamp(15px,1.55vw,18px);line-height:1.65;letter-spacing:-.012em;}
+.minimalistSteps.howGrid {max-width:940px;gap:17px;}
+.minimalistSteps .howItem {padding:14px 18px;align-content:start;gap:8px;}
+.minimalistSteps .howItem p {font-size:13px;line-height:1.55;color:var(--muted);max-width:27ch;margin:auto;}
+@media(max-width:650px){
+ .introScroll {height:304vh;height:304svh;min-height:0;}
+ .brandReveal {top:65%;font-size:clamp(47px,14vw,73px);letter-spacing:-.075em;}
+ .minimalistHow .landingInfo {margin:0 auto 24px;font-size:14.5px;line-height:1.55;}
+ .minimalistSteps.howGrid {grid-template-columns:1fr;gap:0;max-width:430px;text-align:left;}
+ .minimalistSteps .howItem {grid-template-columns:32px minmax(0,1fr);justify-items:start;text-align:left;gap:4px 9px;padding:12px 0;}
+ .minimalistSteps .howItem>span {grid-row:1/3;padding-top:2px;}
+ .minimalistSteps .howItem h3 {font-size:15px;grid-column:2;}
+ .minimalistSteps .howItem p {font-size:13px;grid-column:2;max-width:none;margin:0;}
+ .minimalistSteps .howItem+.howItem {border-left:0;border-top:1px solid var(--line);}
+}

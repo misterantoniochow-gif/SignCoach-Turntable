@@ -1,0 +1,79 @@
+/* Focused edition: one navigation, one action per context, and no ornamental
+   captions. Preserve the existing 3D entrance, glass surfaces and dark studio. */
+body[data-view="home"] .topbarInner.glassNav,
+body:not([data-view="home"]) .topbarInner.glassNav {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;
+  align-items:center;gap:14px;
+}
+.topbarInner .wordmark {grid-area:1 / 1;min-width:0;}
+body[data-view="home"] .topbarInner .siteNav,
+body:not([data-view="home"]) .topbarInner .siteNav {
+  display:flex;grid-area:1 / 2;width:auto;justify-self:end;align-items:center;
+}
+.siteNav a {min-width:88px;white-space:nowrap;}
+/* The wordmark is the home link; there is no duplicate home/CTA button. */
+.cinematicCopy.heroCopy {top:47%;}
+.cinematicCopy h1 {margin-bottom:0;}
+.cinematicCopy .heroActions {margin-top:24px;gap:0;}
+body[data-intro-static="true"] .cinematicCopy.heroCopy {top:auto;}
+.minimalistHow h2 {margin-top:0;}
+.minimalistSteps .howItem {gap:9px;}
+.minimalistSteps .howItem p {max-width:26ch;}
+.homeView .demoSection {padding-bottom:clamp(64px,8vw,105px);}
+.homeView .demoHeading {margin-bottom:18px;}
+.homeView .demoHeading h2 {margin:0;}
+.homeView .demoGuide {grid-template-rows:1fr auto;}
+/* Information that affects actual signing stays; the empty/static labels go. */
+body:not([data-view="home"]) .practiceView .intro {align-items:center;gap:18px;}
+body:not([data-view="home"]) .practiceView .intro h1 {margin:0;}
+.targetText:has(#targetSub[hidden]) h2 {margin-bottom:0;}
+.guideFoot {justify-content:flex-end;}
+.coachTop {justify-content:flex-start;}
+.coachTop .coachTag {font-weight:600;}
+.checkToggleText {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;}
+.checkToggleText .detailLabel {color:var(--muted);}
+.journeyHeader {align-items:center;padding:0;}
+.journeyHeader h1 {margin:0;}
+.journeySummary {grid-template-columns:auto minmax(0,1fr);gap:19px;padding:18px 24px;}
+.journeySummary h2 {margin:0;font-size:clamp(23px,2.6vw,31px);}
+.journeySummary .progressRing {width:94px;height:94px;}
+.journeySummary .progressRingInner {width:79px;height:79px;}
+.journeySummary .progressRingInner strong {font-size:32px;}
+.progressHead h2 {margin:0;}
+.stats dd:not(.statDetail) {margin-bottom:0;}
+.progressSubhead .small {font-size:12px;}
+@media(max-width:920px){
+ body:not([data-view="home"]) .practiceView .intro {align-items:flex-start;gap:12px;}
+}
+@media(max-width:650px){
+ html {scroll-padding-top:76px;}
+ body[data-view="home"] .topbarInner.glassNav,
+ body:not([data-view="home"]) .topbarInner.glassNav {min-height:0;padding:8px 10px;gap:7px;}
+ body[data-view="home"] .topbarInner .wordmark,
+ body:not([data-view="home"]) .topbarInner .wordmark {font-size:clamp(17px,4.5vw,20px);gap:5px;}
+ .topbarInner .wordmark .mark {width:29px;height:29px;flex:none;}
+ body[data-view="home"] .topbarInner .siteNav,
+ body:not([data-view="home"]) .topbarInner .siteNav {padding:3px;gap:2px;}
+ body[data-view="home"] .siteNav a,
+ body:not([data-view="home"]) .siteNav a {font-size:12px;min-width:0;min-height:34px;padding:5px 11px;}
+ .cinematicCopy.heroCopy {top:47%;}
+ body[data-intro-static="true"] .cinematicCopy.heroCopy {top:auto;}
+ .cinematicCopy h1 {margin:6px 0 0;}
+ .cinematicCopy .heroActions {margin-top:22px;}
+ .homeView .demoSection {padding-bottom:55px;}
+ .homeView .demoHeading {margin-bottom:15px;}
+ .journeyHeader {align-items:flex-start;gap:14px;}
+ .journeySummary {grid-template-columns:77px minmax(0,1fr);gap:15px;padding:17px;}
+ .journeySummary .progressRing {width:76px;height:76px;}
+ .journeySummary .progressRingInner {width:63px;height:63px;}
+ .journeySummary .progressRingInner strong {font-size:26px;}
+ .journeySummary h2 {font-size:23px;}
+ .checkToggleText {column-gap:8px;}
+}
+@media(max-width:355px){
+ body[data-view="home"] .topbarInner .wordmark,
+ body:not([data-view="home"]) .topbarInner .wordmark {font-size:17px;gap:4px;}
+ .topbarInner .wordmark .mark {width:25px;height:25px;}
+ body[data-view="home"] .siteNav a,
+ body:not([data-view="home"]) .siteNav a {font-size:11px;padding:5px 8px;}
+}

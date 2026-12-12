@@ -1,0 +1,144 @@
+/* Focus edition — scroll scenes pause without intercepting the user's scroll.
+   The photographic artwork, typography, light landing and dark studio remain original. */
+.introScroll {height:460vh;height:460svh;min-height:1900px;}
+body[data-intro-static="true"] .introScroll {height:auto;min-height:0;}
+.visuallyHidden {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important;}
+html:fullscreen {background:#000000;}
+/* A calm dark workspace: one generous camera, one narrow reference rail. */
+body[data-view="practice"] {--gutter:clamp(15px,2.25vw,32px);background:#000;}
+body[data-view="practice"] .topbar {background:rgba(0,0,0,.94);}
+body[data-view="practice"] .topbarInner.glassNav {min-height:60px;padding-block:7px;}
+body[data-view="practice"] .wordmark {font-size:21px;}
+body[data-view="practice"] .wordmark .mark {width:31px;height:31px;}
+body[data-view="practice"] .footer {display:none;}
+body[data-view="practice"] .practiceView {min-height:calc(100vh - 60px);min-height:calc(100dvh - 60px);}
+body[data-view="practice"] .practiceView .layout {
+  display:grid;grid-template-areas:"intro intro" "stage lesson";
+  grid-template-columns:minmax(0,1fr) clamp(295px,29vw,410px);
+  align-items:start;max-width:none;width:100%;padding:16px var(--gutter) 19px;gap:14px 18px;
+}
+body[data-view="practice"] .practiceView .intro {padding:0;gap:0;align-items:center;}
+body[data-view="practice"] .studioTools {display:flex;flex:1;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:0;}
+body[data-view="practice"] .studioTools .segmented {width:252px;flex:0 0 auto;}
+body[data-view="practice"] .studioTools .topRight {gap:9px;flex-wrap:nowrap;justify-content:flex-end;}
+body[data-view="practice"] .handPick select {min-height:39px;font-size:13px;border-radius:11px;padding-left:12px;}
+body[data-view="practice"] #fullscreenBtn {width:40px;min-width:40px;height:39px;min-height:39px;padding:0;display:inline-grid;place-items:center;border-radius:11px;}
+body[data-view="practice"] #fullscreenBtn .icon {width:19px;height:19px;}
+/* Camera is the single large surface; only tracking state and applicable
+   controls appear. Live video and its overlaid landmark canvas stay aligned. */
+body[data-view="practice"] .stage {gap:9px;align-content:start;min-width:0;}
+body[data-view="practice"] .cameraCard {display:grid;padding:12px;background:#101010;border:1px solid #282828;border-radius:20px;box-shadow:none;}
+body[data-view="practice"] .practiceView .camera {
+  aspect-ratio:auto;min-height:260px;max-height:none;
+  height:clamp(260px,calc(100vh - 285px),860px);height:clamp(260px,calc(100dvh - 285px),860px);
+  border-radius:15px;border:1px solid #222;
+  background:#050505 radial-gradient(ellipse at 50% 44%,#111 0%,#050505 66%,#030303 100%);background-size:100% 100%;
+}
+body[data-view="practice"] .cameraFrame {opacity:.54;}
+body[data-view="practice"] .studioCameraStatus {position:absolute;top:13px;left:13px;z-index:5;background:rgba(10,10,10,.85);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;padding:5px 9px;pointer-events:none;}
+body[data-view="practice"] .cameraSymbol {width:50px;height:50px;border-radius:15px;box-shadow:none;}
+body[data-view="practice"] .cameraSymbol .icon {width:25px;height:25px;}
+body[data-view="practice"] .cameraEmpty {gap:12px;}
+body[data-view="practice"] #cameraMessageTitle {font-size:clamp(20px,2.4vw,28px);font-weight:550;}
+body[data-view="practice"] .camera[data-state="searching"] #cameraMessageTitle {font-size:14px;}
+body[data-view="practice"] #cameraMessageDetail {line-height:1.5;max-width:32ch;}
+body[data-view="practice"] .controlBar {padding:12px 3px 2px;gap:16px;}
+body[data-view="practice"] .cameraCard:not([data-state="live"]) .controlBar {display:flex;justify-content:center;}
+body[data-view="practice"] .cameraBtn {min-height:45px;min-width:145px;border-radius:12px;}
+body[data-view="practice"] .cameraCard:not([data-state="live"]) .cameraBtn {min-width:170px;}
+body[data-view="practice"] .matchBlock {min-width:75px;padding-left:14px;}
+body[data-view="practice"] .meterTop {font-size:12px;}
+body[data-view="practice"] .coach {background:transparent;border:0;box-shadow:none;border-radius:0;grid-template-columns:32px minmax(0,1fr);padding:8px 5px;gap:10px;}
+body[data-view="practice"] .coachIcon {width:32px;height:32px;border-radius:10px;}
+body[data-view="practice"] .coachIcon .icon {width:18px;height:18px;}
+body[data-view="practice"] .coachHeadline {font-size:14px;}
+body[data-view="practice"] .coachTop {margin-bottom:3px;}
+body[data-view="practice"] .coachItems {gap:5px;}
+/* The compact reference is readable without opening any other panels. */
+body[data-view="practice"] .practiceView .lesson {display:grid;padding:16px;gap:11px;background:#101010;border-radius:20px;box-shadow:none;align-self:start;min-width:0;}
+body[data-view="practice"] .target {padding:0;margin:0;min-width:0;}
+body[data-view="practice"] .targetRow {grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;}
+body[data-view="practice"] .glyph {min-height:52px;width:52px;height:52px;padding:4px 4px 7px;border-radius:12px;font-size:35px;line-height:1;}
+body[data-view="practice"] .glyph.word {min-height:52px;height:52px;font-size:11px;line-height:1.12;padding:4px;}
+body[data-view="practice"] .targetText h2 {font-size:clamp(22px,2.15vw,29px);font-weight:600;line-height:1.12;}
+body[data-view="practice"] .targetText .sub {font-size:12px;margin-top:4px;}
+body[data-view="practice"] .targetText .badge {font-size:10.5px;margin-top:4px;padding:3px 5px;}
+body[data-view="practice"] #targetIndex {white-space:nowrap;font-size:11px;align-self:start;margin-top:5px;}
+body[data-view="practice"] .modeBar {padding:10px;border-radius:12px;}
+body[data-view="practice"] .modeTiles {gap:4px;}
+body[data-view="practice"] .modeTile {min-height:27px;}
+body[data-view="practice"] #faceStatus {font-size:12px;line-height:1.45;}
+body[data-view="practice"] .guide {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:0;min-width:0;}
+body[data-view="practice"] .guideArt {background:#0a0a0a;background-image:radial-gradient(circle,rgba(255,255,255,.055) .65px,transparent .8px);border:1px solid #252525;border-radius:14px;padding:11px 12px 9px;box-shadow:none;background-size:17px 17px;}
+body[data-view="practice"] .guideMeta {font-size:12px;line-height:1.2;}
+body[data-view="practice"] #guideCanvas {height:clamp(182px,27vh,270px);height:clamp(182px,27dvh,270px);}
+body[data-view="practice"] .guideFoot {display:flex;justify-content:space-between;align-items:center;border-color:var(--line);padding-top:7px;}
+body[data-view="practice"] #guideViewLabel {font-size:11px;color:var(--muted);}
+body[data-view="practice"] #turnBtn {min-height:31px;font-size:11.5px;padding-inline:10px;border-radius:8px;background:transparent;box-shadow:none;}
+/* Options, instructions and the diagnostic checklist are progressive disclosures.
+   All their controls and existing recognition functions remain available. */
+body[data-view="practice"] .studioDisclosure {min-width:0;}
+body[data-view="practice"] .studioDisclosureToggle {width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:43px;padding:0 3px;background:transparent;color:var(--ink);border:0;border-radius:8px;text-align:left;font-size:14px;font-weight:580;transition:background .18s ease,transform .18s var(--ease);}
+body[data-view="practice"] .studioDisclosureToggle .icon {flex:none;width:17px;height:17px;color:var(--muted);transition:transform .28s var(--ease);}
+body[data-view="practice"] .studioDisclosureToggle[aria-expanded="true"] .icon {transform:rotate(180deg);}
+body[data-view="practice"] .studioDisclosureToggle:active {transform:scale(.985);}
+body[data-view="practice"] .practiceOptions {border-top:1px solid var(--line);}
+body[data-view="practice"] .optionsToggle {color:var(--ink);}
+body[data-view="practice"] .stepsBlock .steps {padding:2px 2px 10px;gap:10px;}
+body[data-view="practice"] .practiceOptions .modePanel {padding:5px 1px 13px;background:transparent;border:0;box-shadow:none;border-radius:0;gap:10px;}
+body[data-view="practice"] .practiceOptions .letters {grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;}
+body[data-view="practice"] .practiceOptions .letter {min-height:34px;aspect-ratio:auto;font-size:14px;}
+body[data-view="practice"] .practiceOptions .phrase {min-width:0;}
+body[data-view="practice"] .checkPanel {min-width:0;border:0;border-top:1px solid var(--line);background:transparent;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;}
+body[data-view="practice"] .checksToggle {min-height:44px;padding:0 3px;border-radius:8px;}
+body[data-view="practice"] .checkToggleText .panelTitle {font-size:14px;font-weight:580;}
+body[data-view="practice"] .checkToggleText .detailLabel {font-size:11px;}
+body[data-view="practice"] .checks {padding:0 0 10px;gap:6px;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));}
+body[data-view="practice"] .check {padding:8px;}
+body[data-view="practice"] .tuningRow {display:flex;justify-content:flex-end;padding:0 3px 6px;}
+body[data-view="practice"] #debugBtn {font-size:12px;min-height:30px;}
+body[data-view="practice"] #debug {max-width:100%;overflow:auto;}
+@media(hover:hover) and (pointer:fine){
+ body[data-view="practice"] .studioDisclosureToggle:hover {background:rgba(193,193,193,.06);}
+}
+/* Small screens are intentionally scrollable, never clipped or trapped. */
+@media(max-width:920px){
+ body[data-view="practice"] .practiceView .layout {display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:15px var(--gutter) 24px;}
+ body[data-view="practice"] .practiceView .lesson {display:contents;}
+ body[data-view="practice"] .target {order:1;padding:10px 2px;background:none;border:0;box-shadow:none;}
+ body[data-view="practice"] .modeBar {order:2;}
+ body[data-view="practice"] #faceStatus {order:2;}
+ body[data-view="practice"] .stage {order:3;}
+ body[data-view="practice"] .guide {order:4;display:grid;grid-template-columns:minmax(0,1fr);background:none;border:0;box-shadow:none;border-radius:0;}
+ body[data-view="practice"] .practiceOptions {order:5;}
+ body[data-view="practice"] .checkPanel {order:6;}
+ body[data-view="practice"] .practiceView .camera,body[data-view="practice"] .cameraCard[data-state="live"] .camera {height:auto;aspect-ratio:16/10;min-height:260px;max-height:none;}
+ body[data-view="practice"] #guideCanvas {height:210px;}
+ body[data-view="practice"] .studioTools {flex:1 1 100%;}
+ body[data-view="practice"] .guide .stepsBlock {border-top:0;}
+ body[data-view="practice"] .practiceOptions .letters {grid-template-columns:repeat(9,minmax(0,1fr));}
+}
+@media(max-width:650px){
+ .introScroll {height:420vh;height:420svh;min-height:0;}
+ body[data-view="practice"] .topbarInner.glassNav {min-height:54px;padding:5px 11px;}
+ body[data-view="practice"] .wordmark .mark {width:26px;height:26px;}
+ body[data-view="practice"] .studioTools {gap:7px 9px;flex-wrap:wrap;}
+ body[data-view="practice"] .studioTools .segmented {width:100%;flex:1 1 100%;}
+ body[data-view="practice"] .studioTools .topRight {width:100%;justify-content:flex-end;gap:7px;}
+ body[data-view="practice"] .handPick select {min-height:34px;font-size:12px;}
+ body[data-view="practice"] #fullscreenBtn {width:35px;min-width:35px;height:34px;min-height:34px;}
+ body[data-view="practice"] .practiceView .layout {padding-top:12px;gap:10px;}
+ body[data-view="practice"] .target {padding:3px 0;}
+ body[data-view="practice"] .targetRow {grid-template-columns:48px minmax(0,1fr) auto;gap:9px;}
+ body[data-view="practice"] .glyph,body[data-view="practice"] .glyph.word {width:48px;height:48px;min-height:48px;}
+ body[data-view="practice"] .glyph {font-size:32px;}
+ body[data-view="practice"] .glyph.word {font-size:10px;}
+ body[data-view="practice"] .targetText h2 {font-size:23px;}
+ body[data-view="practice"] .cameraCard {padding:9px;border-radius:17px;}
+ body[data-view="practice"] .practiceView .camera,body[data-view="practice"] .cameraCard[data-state="live"] .camera {aspect-ratio:4/3;min-height:220px;}
+ body[data-view="practice"] .cameraCard[data-state="live"] .controlBar {gap:9px;}
+ body[data-view="practice"] #guideCanvas {height:200px;}
+ body[data-view="practice"] .practiceOptions .letters {grid-template-columns:repeat(7,minmax(0,1fr));}
+ body[data-view="practice"] .practiceOptions .letter {min-height:40px;}
+}
+@media(prefers-reduced-motion:reduce){body[data-view="practice"] .studioDisclosureToggle,body[data-view="practice"] .studioDisclosureToggle .icon,body[data-view="practice"] .disclosure{transition:none!important;}}
